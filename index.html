@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subjects</title>
+  <!-- Site Styling -->
+  <style>
+    :root { --bg:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, Arial, sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px 16px 40px; }
+    h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 2.8vw, 2rem); }
+    p { margin: 0 0 20px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid #1f2937; border-radius: 14px; padding: 16px; }
+    .subject { width: 100%; text-align: left; background: #0b1222; border: 1px solid #1e293b; color: var(--text);
+               padding: 12px 14px; border-radius: 10px; font-size: 1rem; cursor: pointer; }
+    .subject:hover { border-color: var(--accent); }
+    .topics { margin-top: 12px; display: none; }
+    .topics a { display: block; padding: 10px 12px; margin: 8px 0; background:#0b1222; border:1px solid #1e293b; border-radius:10px; color: var(--text); text-decoration:none; }
+    .topics a:hover { border-color: var(--accent); }
+    .note { margin-top: 18px; font-size: .9rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Explore the Subjects</h1>
+    <p>Select a subject to reveal four topics. Click a topic to open its page.</p>
+
+    <div id="subjects" class="grid">
+      <!-- Mathematics -->
+      <div class="card" data-subject="math">
+        <button class="subject" data-toggle="math">Mathematics</button>
+        <div class="topics" id="topics-math" aria-hidden="true">
+          <a href="math-algebra.html">Algebra</a>
+          <a href="math-geometry.html">Geometry</a>
+          <a href="math-calculus.html">Calculus</a>
+          <a href="math-statistics.html">Statistics</a>
+        </div>
+      </div>
+
+      <!-- Science -->
+      <div class="card" data-subject="science">
+        <button class="subject" data-toggle="science">Science</button>
+        <div class="topics" id="topics-science" aria-hidden="true">
+          <a href="science-physics.html">Physics</a>
+          <a href="science-chemistry.html">Chemistry</a>
+          <a href="science-biology.html">Biology</a>
+          <a href="science-astronomy.html">Astronomy</a>
+        </div>
+      </div>
+
+      <!-- History -->
+      <div class="card" data-subject="history">
+        <button class="subject" data-toggle="history">History</button>
+        <div class="topics" id="topics-history" aria-hidden="true">
+          <a href="history-ancient.html">Ancient</a>
+          <a href="history-medieval.html">Medieval</a>
+          <a href="history-renaissance.html">Renaissance</a>
+          <a href="history-modern.html">Modern</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">Tap a subject again to collapse its topics.</p>
+  </div>
+
+  <script>
+    // Reset homepage to only show subjects (no topics)
+    function resetTopics() {
+      document.querySelectorAll('.topics').forEach(el => {
+        el.style.display = 'none';
+        el.setAttribute('aria-hidden', 'true');
+      });
+    }
+
+    // Toggle the clicked subject's topics, hide others
+    function toggleTopics(id) {
+      const target = document.getElementById('topics-' + id);
+      const isOpen = target.style.display === 'block';
+      resetTopics();
+      if (!isOpen) {
+        target.style.display = 'block';
+        target.setAttribute('aria-hidden', 'false');
+      }
+    }
+
+    // Wire up subject buttons
+    document.querySelectorAll('[data-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => toggleTopics(btn.getAttribute('data-toggle')));
+    });
+
+    // Ensure initial state is reset
+    resetTopics();
+  </script>
+</body>
+</html>
